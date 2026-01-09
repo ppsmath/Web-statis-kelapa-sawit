@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Report Total Oil SP0</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f8f9fa;
+    padding: 20px;
+  }
+  .report {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    max-width: 420px;
+    margin: auto;
+    padding: 20px;
+  }
+  h2 {
+    text-align: center;
+    color: #2b6cb0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+  }
+  td {
+    padding: 8px;
+  }
+  td.label {
+    font-weight: bold;
+    color: #333;
+  }
+  .result {
+    text-align: center;
+    margin-top: 15px;
+    background: #e6f4ea;
+    border-radius: 8px;
+    padding: 10px;
+    color: #0f5132;
+    font-weight: bold;
+  }
+  input {
+    width: 100%;
+    padding: 6px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+</style>
+</head>
+<body>
+
+<div class="report">
+  <h2>Report Total Oil SP0</h2>
+  <table>
+    <tr>
+      <td class="label">Total Oil SP0 (Tonase × % Spintest)</td>
+      <td><input type="number" id="oilSP0" value="48.79" step="0.01"> MT</td>
+    </tr>
+    <tr>
+      <td class="label">FFB Process</td>
+      <td><input type="number" id="ffbProcess" value="17207.450" step="0.001"></td>
+    </tr>
+  </table>
+
+  <div class="result">
+    % Oil SPO to FFB Process = <span id="oilPercent">0.28%</span>
+  </div>
+</div>
+
+<script>
+function updateReport() {
+  const oilSP0 = parseFloat(document.getElementById('oilSP0').value) || 0;
+  const ffbProcess = parseFloat(document.getElementById('ffbProcess').value) || 1;
+  const percent = (oilSP0 / ffbProcess * 100).toFixed(2);
+  document.getElementById('oilPercent').textContent = percent + '%';
+}
+
+document.querySelectorAll('input').forEach(input => {
+  input.addEventListener('input', updateReport);
+});
+
+updateReport();
+</script>
+
+</body>
+</html>
